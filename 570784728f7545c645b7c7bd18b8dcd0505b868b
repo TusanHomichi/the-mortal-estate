@@ -7,7 +7,7 @@
   },
   "pr": 150,
   "url": "https://github.com/tusanhomichi/the-mortal-estate/pull/150",
-  "summary": "Update FieldmouseWorks/burrow digest to fa726a8",
+  "summary": "ci: update burrow workflow and house action pins",
   "task": null,
   "author": {
     "kind": "bot",
