@@ -7,7 +7,7 @@
   },
   "pr": 153,
   "url": "https://github.com/tusanhomichi/the-mortal-estate/pull/153",
-  "summary": "Update FieldmouseWorks/burrow digest to d6a9e65",
+  "summary": "ci: enable path-filtered codeql and update burrow pin",
   "task": null,
   "author": {
     "kind": "bot",
