@@ -7,7 +7,7 @@
   },
   "pr": 155,
   "url": "https://github.com/tusanhomichi/the-mortal-estate/pull/155",
-  "summary": "Lock file maintenance (nix)",
+  "summary": "docs: align docs with native ci and bump house pin",
   "task": null,
   "author": {
     "kind": "bot",
@@ -22,7 +22,7 @@
       "kind": "status",
       "login": "fieldmouseworks-steward[bot]"
     },
-    "at": 1793344927371
+    "at": 1797636961000
   },
   "evidence": [
     {
