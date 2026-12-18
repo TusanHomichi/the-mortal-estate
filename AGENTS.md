@@ -50,13 +50,11 @@ is the game a player runs (Bevy, pinned to one release) and `models` writes
 the generated models into `assets/models/generated/` (a test fails when the
 committed ones are stale; `cargo run -p tme-models` writes them). The client
 links udev and Wayland: on a distro, their development packages and
-pkg-config. `nix flake check` is the gate, the same locally and in CI:
-rustfmt, clippy on all targets with warnings as errors, and the workspace's
-tests, on the toolchain `rust-toolchain.toml` pins; and lychee, offline, over
-every Markdown file, so every local link and `#fragment` must resolve. Plain
-cargo runs the same Rust checks (`cargo fmt --check`,
-`cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`).
-`nix develop` has the toolchain and lychee.
+pkg-config. CI (`.github/workflows/ci.yml`) runs `cargo fmt --check`,
+`cargo clippy --workspace --all-targets -- -D warnings`, and
+`cargo test --workspace` on the toolchain `rust-toolchain.toml` pins, plus
+`lychee --offline` over every Markdown file so every local link and `#fragment`
+must resolve.
 
 ## What needs the owner
 

@@ -80,8 +80,9 @@ with.
 
 ## Working here
 
-[AGENTS.md](AGENTS.md) is the first stop. `nix flake check` is the gate, and
-plain `cargo test --workspace` runs the same tests.
+[AGENTS.md](AGENTS.md) is the first stop. CI (`.github/workflows/ci.yml`) runs
+`cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`,
+`cargo test --workspace`, and `lychee --offline`.
 
 ## Licensing
 
