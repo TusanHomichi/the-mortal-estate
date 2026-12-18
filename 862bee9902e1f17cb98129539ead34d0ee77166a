@@ -7,7 +7,7 @@
   },
   "pr": 151,
   "url": "https://github.com/tusanhomichi/the-mortal-estate/pull/151",
-  "summary": "Update FieldmouseWorks/burrow digest to 19bf36c",
+  "summary": "docs: sync house blocks from burrow",
   "task": null,
   "author": {
     "kind": "bot",
@@ -22,7 +22,7 @@
       "kind": "status",
       "login": "fieldmouseworks-steward[bot]"
     },
-    "at": 1793337649533
+    "at": 1797559125000
   },
   "evidence": [
     {
