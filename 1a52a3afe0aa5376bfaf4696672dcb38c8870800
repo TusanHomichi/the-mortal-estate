@@ -1,0 +1,108 @@
+{
+  "conary": "note v1",
+  "change": "6nve4bhrx0jzfregemzp3gatb3",
+  "repo": {
+    "owner": "tusanhomichi",
+    "name": "the-mortal-estate"
+  },
+  "pr": 147,
+  "url": "https://github.com/tusanhomichi/the-mortal-estate/pull/147",
+  "summary": "deps: update rust crate snow to v0.10.2 [security]",
+  "task": null,
+  "author": {
+    "kind": "person",
+    "login": "TusanHomichi",
+    "session": null
+  },
+  "landing": {
+    "revision": "47975c52893b907ea634856788e4dbdc68fc73d1d256c7ed6027e25173f87ab0",
+    "before": "4f3f2810e4a84e393077f2b93a074ec14a157a5a",
+    "after": "1a52a3afe0aa5376bfaf4696672dcb38c8870800",
+    "by": {
+      "kind": "merge",
+      "login": "TusanHomichi",
+      "id": 41281403
+    },
+    "at": 1797471661000
+  },
+  "evidence": [
+    {
+      "kind": "ci",
+      "check": "check / commits",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/46891446905/job/143496337985"
+    },
+    {
+      "kind": "ci",
+      "check": "check / lane into main",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/46891446905/job/143496337412"
+    },
+    {
+      "kind": "ci",
+      "check": "check / negative",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/46891446905/job/143496336967"
+    },
+    {
+      "kind": "ci",
+      "check": "house",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/46891445236/job/143496330894"
+    },
+    {
+      "kind": "ci",
+      "check": "house/title (#147)",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/46891445236"
+    },
+    {
+      "kind": "ci",
+      "check": "house/rust-first (#147)",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/46891445236"
+    },
+    {
+      "kind": "ci",
+      "check": "house/timers (#147)",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/46891445236"
+    },
+    {
+      "kind": "ci",
+      "check": "house/file-size (#147)",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/46891445236"
+    },
+    {
+      "kind": "ci",
+      "check": "house/guide-size (#147)",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/46891445236"
+    },
+    {
+      "kind": "ci",
+      "check": "house/model-names (#147)",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/46891445236"
+    },
+    {
+      "kind": "ci",
+      "check": "house/branch (#147)",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/46891445236"
+    },
+    {
+      "kind": "ci",
+      "check": "house/mention (#147)",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/46891445236"
+    },
+    {
+      "kind": "ci",
+      "check": "check / check",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/46891446905/job/143496419965"
+    }
+  ]
+}
