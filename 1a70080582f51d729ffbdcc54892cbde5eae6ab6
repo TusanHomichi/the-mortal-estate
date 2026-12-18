@@ -1,0 +1,72 @@
+{
+  "conary": "note v1",
+  "change": "2sfsckdt629dz7y21mzn9be18b",
+  "repo": {
+    "owner": "tusanhomichi",
+    "name": "the-mortal-estate"
+  },
+  "pr": 154,
+  "url": "https://github.com/tusanhomichi/the-mortal-estate/pull/154",
+  "summary": "ci: replace Nix and burrow flake-check workflows with native CI",
+  "task": null,
+  "author": {
+    "kind": "bot",
+    "login": "fieldmouseworks-workers[bot]",
+    "session": null
+  },
+  "landing": {
+    "revision": "c8569626f5b030cf666c32e37a442b34b44643888fd9395a8d06688917be40e7",
+    "before": "37d2a5ea45b49dbaff17fc0a8b4b44e23be48d93",
+    "after": "1a70080582f51d729ffbdcc54892cbde5eae6ab6",
+    "by": {
+      "kind": "merge",
+      "login": "TusanHomichi",
+      "id": 41281403
+    },
+    "at": 1797627876000
+  },
+  "evidence": [
+    {
+      "kind": "ci",
+      "check": "links",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/50385841758/job/155450577575"
+    },
+    {
+      "kind": "ci",
+      "check": "rust",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/50385841758/job/155450576981"
+    },
+    {
+      "kind": "ci",
+      "check": "house",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/50385841612/job/155450576092"
+    },
+    {
+      "kind": "ci",
+      "check": "house/title (#154)",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/50385841612"
+    },
+    {
+      "kind": "ci",
+      "check": "house/file-size (#154)",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/50385841612"
+    },
+    {
+      "kind": "ci",
+      "check": "house/branch (#154)",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/50385841612"
+    },
+    {
+      "kind": "ci",
+      "check": "house/mention (#154)",
+      "result": "pass",
+      "source": "https://github.com/TusanHomichi/the-mortal-estate/actions/runs/50385841612"
+    }
+  ]
+}
