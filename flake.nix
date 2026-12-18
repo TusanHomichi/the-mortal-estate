@@ -1,9 +1,9 @@
 {
   description = "The Mortal Estate";
 
-  # Pinned by commit, so Renovate moves it with the workflows' pins on burrow
-  # (burrow's templates/project/flake.nix).
-  inputs.burrow.url = "git+https://github.com/FieldmouseWorks/burrow?ref=main&rev=18976c2adc38f19315d91b9f0113b35eecd9c075";
+  # Tracks burrow's main; `flake.lock` pins the commit (`nix flake update
+  # burrow`).
+  inputs.burrow.url = "git+https://github.com/FieldmouseWorks/burrow?shallow=1";
 
   # `nix develop` for the tools, `nix flake check` for the gate (see burrow's
   # lib/project.nix): rustfmt, clippy and the workspace's tests on
