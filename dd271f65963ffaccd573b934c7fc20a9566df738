@@ -7,7 +7,7 @@
   },
   "pr": 152,
   "url": "https://github.com/tusanhomichi/the-mortal-estate/pull/152",
-  "summary": "Update FieldmouseWorks/burrow digest to 1b8a1e8",
+  "summary": "ci, docs: align burrow pins and review rules",
   "task": null,
   "author": {
     "kind": "bot",
