@@ -320,8 +320,9 @@ mood without hiding anything you need to play. The band's width is a tuned
 number, and a setting.
 
 The dead side is the same scene with its own lighting, materials and sound: in
-Lantern, cold teal light from below and paler colour. The cost of a second
-world is mostly a shader, not a second set of art.
+Lantern, teal light rises from below, rose light falls on the stone and
+shadows turn indigo. Colour stays vivid on both sides. The two sides share
+the same base models.
 
 The camera looks down on the land at an angle, the view follows your
 character, and what you can't see is hidden from you, not just darkened.

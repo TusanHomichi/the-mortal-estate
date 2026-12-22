@@ -124,6 +124,11 @@ pub struct Place {
     pub arrival: Point,
     #[serde(default)]
     pub ground: Ground,
+    #[serde(default, rename = "path")]
+    pub paths: Vec<Path>,
+    /// Opposite corners of each flagstone floor.
+    #[serde(default)]
+    pub floors: Vec<[Point; 2]>,
     #[serde(default, rename = "threshold")]
     pub thresholds: Vec<Threshold>,
     #[serde(default, rename = "lair")]
@@ -132,6 +137,14 @@ pub struct Place {
     pub props: Vec<Prop>,
     #[serde(default, rename = "run")]
     pub runs: Vec<Run>,
+}
+
+/// A worn path, or a clearing if it has just one point.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Path {
+    pub points: Vec<Point>,
+    pub width_m: Metres,
 }
 
 /// The colour of the ground on each side, as `#rrggbb`.
