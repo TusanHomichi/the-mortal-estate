@@ -24,6 +24,8 @@ struct Health;
 #[derive(Component)]
 struct HealthText;
 #[derive(Component)]
+struct PlaceName;
+#[derive(Component)]
 struct Status;
 #[derive(Component)]
 struct Rite;
@@ -47,7 +49,11 @@ fn text(size: f32, colour: Color) -> (TextFont, TextColor) {
 
 const INK: Color = Color::srgb(0.96, 0.92, 0.84);
 const DIM: Color = Color::srgba(0.96, 0.92, 0.84, 0.75);
-const PANEL: Color = Color::srgba(0.06, 0.05, 0.07, 0.55);
+const PANEL: Color = Color::srgba(0.073, 0.064, 0.105, 0.88);
+
+const BRASS: Color = Color::srgb(0.94, 0.73, 0.41);
+const MINT: Color = Color::srgb(0.45, 0.95, 0.88);
+const EMBER: Color = Color::srgb(0.88, 0.31, 0.19);
 
 fn setup(mut commands: Commands) {
     // Bottom left: health, side, tardies.
@@ -55,21 +61,61 @@ fn setup(mut commands: Commands) {
         .spawn((
             Node {
                 position_type: PositionType::Absolute,
-                left: Val::Px(20.0),
-                bottom: Val::Px(20.0),
+                left: Val::Px(28.0),
+                bottom: Val::Px(28.0),
+                border: UiRect::all(Val::Px(1.0)),
+                width: Val::Px(286.0),
                 flex_direction: FlexDirection::Column,
                 row_gap: Val::Px(6.0),
-                padding: UiRect::all(Val::Px(10.0)),
+                padding: UiRect::axes(Val::Px(16.0), Val::Px(12.0)),
                 ..default()
             },
             BackgroundColor(PANEL),
+            BorderColor::all(BRASS.with_alpha(0.52)),
         ))
         .with_children(|panel| {
             panel
+                .spawn(Node {
+                    align_items: AlignItems::Center,
+                    column_gap: Val::Px(10.0),
+                    ..default()
+                })
+                .with_children(|line| {
+                    line.spawn((
+                        Node {
+                            width: Val::Px(11.),
+                            height: Val::Px(11.),
+                            border: UiRect::all(Val::Px(1.)),
+                            padding: UiRect::all(Val::Px(2.)),
+                            ..default()
+                        },
+                        UiTransform::from_rotation(Rot2::degrees(45.)),
+                        BorderColor::all(BRASS),
+                    ))
+                    .with_child((
+                        Node {
+                            width: Val::Percent(100.),
+                            height: Val::Percent(100.),
+                            ..default()
+                        },
+                        BackgroundColor(BRASS),
+                    ));
+                    line.spawn((
+                        PlaceName,
+                        Text::new(""),
+                        text(17., BRASS),
+                        Node {
+                            flex_grow: 1.,
+                            ..default()
+                        },
+                    ));
+                    line.spawn((HealthText, Text::new(""), text(15., INK)));
+                });
+            panel
                 .spawn((
                     Node {
-                        width: Val::Px(240.0),
-                        height: Val::Px(14.0),
+                        width: Val::Percent(100.),
+                        height: Val::Px(6.0),
                         ..default()
                     },
                     BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.6)),
@@ -81,10 +127,9 @@ fn setup(mut commands: Commands) {
                         height: Val::Percent(100.0),
                         ..default()
                     },
-                    BackgroundColor(Color::srgb(0.75, 0.2, 0.15)),
+                    BackgroundColor(EMBER),
                 ));
-            panel.spawn((HealthText, Text::new(""), text(16.0, INK)));
-            panel.spawn((Status, Text::new(""), text(15.0, DIM)));
+            panel.spawn((Status, Text::new(""), text(14.0, DIM)));
         });
     // Bottom middle: a rite's progress, while one's under way.
     commands
@@ -119,12 +164,13 @@ fn setup(mut commands: Commands) {
                     height: Val::Percent(100.0),
                     ..default()
                 },
-                BackgroundColor(Color::srgb(0.45, 0.95, 0.88)),
+                BackgroundColor(MINT),
             ));
         });
     // Top left: what just happened.
     commands.spawn((
         News,
+        TextShadow::default(),
         Text::new(""),
         text(16.0, INK),
         Node {
@@ -138,6 +184,7 @@ fn setup(mut commands: Commands) {
     // Top middle: what can be done here.
     commands.spawn((
         Hint,
+        TextShadow::default(),
         Text::new(""),
         text(18.0, INK),
         TextLayout::justify(Justify::Center),
@@ -155,10 +202,12 @@ fn setup(mut commands: Commands) {
 fn status(
     seen: Res<Seen>,
     content: Res<Content>,
-    mut bar: Single<&mut Node, With<Health>>,
+    bar: Single<(&mut Node, &mut BackgroundColor), With<Health>>,
+    mut title: Single<&mut TextColor, With<PlaceName>>,
     mut texts: ParamSet<(
         Single<&mut Text, With<HealthText>>,
         Single<&mut Text, With<Status>>,
+        Single<&mut Text, With<PlaceName>>,
     )>,
 ) {
     let Some(you) = &seen.you else {
@@ -166,8 +215,13 @@ fn status(
     };
     let b = &you.body;
     let share = b.health.max(0) as f32 / b.max_health.max(1) as f32;
-    bar.width = Val::Percent(share * 100.0);
+    let (mut width, mut fill) = bar.into_inner();
+    width.width = Val::Percent(share * 100.0);
+    let lately = b.side == Side::Lately;
+    fill.0 = if lately { MINT } else { EMBER };
+    title.0 = if lately { MINT } else { BRASS };
     texts.p0().0 = format!("{} / {}", b.health.max(0), b.max_health);
+    texts.p2().0 = content.0.catalogue.place(&b.place).name.to_uppercase();
     let side = match b.side {
         Side::Living => "Living",
         Side::Lately => "In Lately",
@@ -179,7 +233,7 @@ fn status(
         .filter_map(|t| marks.get(t).map(|m| m.name.as_str()))
         .collect();
     let mut line = format!(
-        "{side}, {}",
+        "{side}  /  {}",
         match you.deaths {
             0 => "never died".to_owned(),
             1 => "died once".to_owned(),
@@ -277,7 +331,7 @@ fn labels(
                     height: Val::Percent(100.0),
                     ..default()
                 },
-                BackgroundColor(Color::srgb(0.75, 0.2, 0.15)),
+                BackgroundColor(EMBER),
             ))
             .id();
         let bar = commands

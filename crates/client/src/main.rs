@@ -5,6 +5,7 @@ mod camera;
 mod hud;
 mod input;
 mod look;
+mod meadow;
 mod net;
 mod predict;
 mod scene;
@@ -63,6 +64,11 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
     let mut app = App::new();
     app.add_plugins(
         DefaultPlugins
+            // A capture can otherwise finish before the first scene shaders compile.
+            .set(bevy::render::RenderPlugin {
+                synchronous_pipeline_compilation: cli.screenshot.is_some(),
+                ..default()
+            })
             .set(WindowPlugin {
                 primary_window: Some(Window {
                     title: format!("The Mortal Estate: {}", net.joined.world),

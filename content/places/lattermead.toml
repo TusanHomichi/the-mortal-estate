@@ -4,15 +4,15 @@
 #
 # Points are [east, north] in metres from the middle of the map. Models are
 # under assets/models/; the KayKit kits are scaled to one size: people at
-# 0.5, the dungeon and graveyard kits at 0.5, the hexagon kit at 4.
+# 0.5, most dungeon and graveyard pieces at 0.5, most hexagon pieces at 4.
 
 name = "Lattermead"
 bounds = [[-32.0, -24.0], [32.0, 24.0]]
 arrival = [-14.0, -3.0]
-
+floors = [[[10, 4], [22, 14]]]
 [ground]
-living = "#5b8a46"
-lately = "#3f6461"
+living = "#4a784c"
+lately = "#387877"
 
 # The arch by the graves, where the two sides touch.
 [[threshold]]
@@ -26,18 +26,43 @@ kind = "dun"
 at = [17.0, 9.0]
 side = "living"
 
+# The well court, the lane through the hamlet and the two walks uphill.
+[[path]]
+points = [[-14, -6]]
+width_m = 6.2
+
+[[path]]
+points = [[-22, -2], [-18, -2.8], [-15, -3.1], [-12, -2.8], [-6, -1]]
+width_m = 2.4
+
+[[path]]
+points = [
+    [-22, -14], [-18, -13], [-16, -10], [-14, -6], [-14, -3], [-12, 0], [-8, 3],
+    [-3, 5], [2, 6], [7, 5], [11, 2], [15, 2], [15, 6], [17, 9],
+]
+width_m = 2.1
+
+[[path]]
+points = [[-14, -6], [-11, -8], [-7, -11], [-7, -13]]
+width_m = 1.8
+
+[[path]]
+points = [[-3, 5], [0, 9], [1, 12], [2, 17], [2, 20]]
+width_m = 1.5
+
 # The hamlet.
 
 [[prop]]
 model = "kaykit-hexagon/building_well_blue.gltf"
 at = [-14.0, -6.0]
-scale = 4.0
+turn = 28
+scale = 3.2
 solid = { circle = { radius_m = 1.3 } }
 
 [[prop]]
 model = "kaykit-hexagon/building_home_A_red.gltf"
 at = [-22.0, -2.0]
-turn = 90
+turn = 64
 scale = 4.0
 glow = true
 solid = { box = { size_m = [3.4, 3.2] } }
@@ -70,7 +95,7 @@ solid = { box = { size_m = [3.6, 3.6] } }
 [[prop]]
 model = "kaykit-hexagon/building_home_A_green.gltf"
 at = [-6.0, -1.0]
-turn = 180
+turn = -55
 scale = 4.0
 sides = "living"
 glow = true
@@ -79,7 +104,7 @@ solid = { box = { size_m = [3.2, 3.4] } }
 [[prop]]
 model = "kaykit-hexagon/building_stage_A.gltf"
 at = [-6.0, -1.0]
-turn = 180
+turn = -55
 scale = 4.0
 sides = "lately"
 solid = { box = { size_m = [3.6, 3.4] } }
@@ -87,7 +112,8 @@ solid = { box = { size_m = [3.6, 3.4] } }
 [[prop]]
 model = "kaykit-halloween/post_lantern.gltf"
 at = [-14.0, 0.5]
-scale = 0.5
+turn = 65
+scale = 0.84
 glow = true
 solid = { circle = { radius_m = 0.2 } }
 
@@ -124,6 +150,157 @@ scale = 4.0
 model = "kaykit-hexagon/sack.gltf"
 at = [-17.5, -12.0]
 scale = 4.0
+sides = "living"
+
+# Stores beside the doors and a load for the barrow.
+[[prop]]
+model = "kaykit-hexagon/barrel.gltf"
+at = [-20.25, -1.05]
+scale = 4
+
+[[prop]]
+model = "kaykit-hexagon/barrel.gltf"
+at = [-19.55, -0.75]
+scale = 3.3
+
+[[prop]]
+model = "kaykit-hexagon/crate_A_big.gltf"
+at = [-6.45, -3.1]
+turn = -16
+scale = 3.6
+sides = "living"
+
+[[prop]]
+model = "kaykit-hexagon/sack.gltf"
+at = [-9.3, -5.55]
+turn = 35
+scale = 4
+
+# Young woods that only grew up after the hall burned.
+[[prop]]
+model = "generated/rowan.gltf"
+at = [-19.1, 1.95]
+scale = 1.06
+turn = 5
+sides = "living"
+
+[[prop]]
+model = "generated/rowan.gltf"
+at = [-16.5, 3.4]
+scale = 0.72
+turn = 90
+sides = "living"
+
+[[prop]]
+model = "generated/rowan.gltf"
+at = [-8.2, 4.4]
+scale = 0.92
+turn = 56
+sides = "living"
+
+[[prop]]
+model = "generated/rowan.gltf"
+at = [-24.4, -8.6]
+scale = 1.15
+turn = 61
+sides = "living"
+
+[[prop]]
+model = "generated/rowan.gltf"
+at = [-5.4, -8.5]
+scale = 1.18
+turn = 220
+sides = "living"
+
+[[prop]]
+model = "generated/rowan.gltf"
+at = [-19.5, -18.7]
+scale = 1.1
+turn = 230
+sides = "living"
+
+[[prop]]
+model = "generated/rowan.gltf"
+at = [7.5, 11]
+scale = 0.84
+turn = 147
+sides = "living"
+
+[[prop]]
+model = "generated/rowan.gltf"
+at = [27, 13]
+scale = 1.2
+turn = 52
+sides = "living"
+
+[[prop]]
+model = "generated/rowan.gltf"
+at = [-8, 17.4]
+scale = 1.1
+turn = 23
+sides = "living"
+
+[[prop]]
+model = "kaykit-hexagon/tree_single_A.gltf"
+at = [-24.3, 2.3]
+scale = 4.4
+turn = 0
+sides = "living"
+
+[[prop]]
+model = "kaykit-hexagon/tree_single_A.gltf"
+at = [-22, 3.3]
+scale = 3.8
+turn = 40
+sides = "living"
+
+[[prop]]
+model = "kaykit-hexagon/tree_single_A.gltf"
+at = [-18, 5]
+scale = 4.8
+turn = 50
+sides = "living"
+
+[[prop]]
+model = "kaykit-hexagon/tree_single_A.gltf"
+at = [-7, 6]
+scale = 4.6
+turn = 6
+sides = "living"
+
+[[prop]]
+model = "kaykit-hexagon/tree_single_A.gltf"
+at = [-3.6, 2.9]
+scale = 3.7
+turn = 0
+sides = "living"
+
+[[prop]]
+model = "kaykit-hexagon/tree_single_A.gltf"
+at = [-22, -7.3]
+scale = 3.3
+turn = 30
+sides = "living"
+
+[[prop]]
+model = "kaykit-hexagon/tree_single_A.gltf"
+at = [-3, -8]
+scale = 4.1
+turn = 0
+sides = "living"
+
+[[prop]]
+model = "kaykit-hexagon/tree_single_A.gltf"
+at = [-12, -13.7]
+scale = 4.8
+turn = 30
+sides = "living"
+
+[[prop]]
+model = "kaykit-hexagon/tree_single_A.gltf"
+at = [-10, -14.5]
+scale = 3.8
+turn = 70
 sides = "living"
 
 # Trees: grown in the living land, saplings in Lately.
@@ -393,6 +570,110 @@ turn = 120
 scale = 0.8
 sides = "living"
 solid = { circle = { radius_m = 0.3 } }
+
+[[prop]]
+model = "generated/runner.gltf"
+at = [15, 8.9]
+sides = "lately"
+
+# Lamps and spring blossom by the unburned hall.
+[[prop]]
+model = "kaykit-halloween/lantern_standing.gltf"
+at = [11.2, 6.25]
+scale = 0.96
+sides = "lately"
+glow = true
+
+[[prop]]
+model = "kaykit-halloween/lantern_standing.gltf"
+at = [20.8, 6.25]
+scale = 0.96
+sides = "lately"
+glow = true
+
+[[prop]]
+model = "generated/rowan_bloom.gltf"
+at = [8, 10]
+scale = 0.85
+turn = 25
+sides = "lately"
+
+[[prop]]
+model = "generated/rowan_bloom.gltf"
+at = [8.2, 6.6]
+scale = 0.65
+turn = 128
+sides = "lately"
+
+[[prop]]
+model = "generated/rowan_bloom.gltf"
+at = [23.8, 11.4]
+scale = 0.83
+turn = 55
+sides = "lately"
+
+[[prop]]
+model = "generated/rowan_bloom.gltf"
+at = [24, 5.6]
+scale = 0.7
+turn = 148
+sides = "lately"
+
+[[prop]]
+model = "generated/rowan_bloom.gltf"
+at = [20.8, 0.9]
+scale = 0.66
+turn = 110
+sides = "lately"
+
+[[prop]]
+model = "generated/rowan_bloom.gltf"
+at = [10.2, 0.2]
+scale = 0.73
+turn = 1
+sides = "lately"
+
+[[prop]]
+model = "generated/rowan_bloom.gltf"
+at = [-19.1, 1.95]
+scale = 0.63
+turn = 5
+sides = "lately"
+
+[[prop]]
+model = "generated/rowan_bloom.gltf"
+at = [-8.2, 4.4]
+scale = 0.59
+turn = 56
+sides = "lately"
+
+[[prop]]
+model = "generated/rowan_bloom.gltf"
+at = [-5.4, -8.5]
+scale = 0.6
+turn = 220
+sides = "lately"
+
+[[prop]]
+model = "generated/rowan_bloom.gltf"
+at = [-24.4, -8.6]
+scale = 0.7
+turn = 61
+sides = "lately"
+
+[[prop]]
+model = "generated/rowan_bloom.gltf"
+at = [-2.2, 15.1]
+scale = 0.55
+turn = 9
+sides = "lately"
+
+[[prop]]
+model = "generated/rowan_bloom.gltf"
+at = [6, 15.6]
+scale = 0.62
+turn = 45
+sides = "lately"
 
 # The graves, and the arch where the sides touch. Fewer graves in Lately:
 # fewer had died then.

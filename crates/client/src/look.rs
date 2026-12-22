@@ -1,8 +1,9 @@
 //! Lantern: the land at dusk, a low warm sun throwing long shadows, cool
 //! shade, glowing windows, haze at the edges. Lately is the same scene lit
-//! from below in cold teal, its colour paler.
+//! from below in teal, with rose light on the stone and indigo shade.
 
-use crate::scene::Glow;
+use crate::predict::Me;
+use crate::scene::{Glow, Obscured};
 use crate::seen::Seen;
 use bevy::light::CascadeShadowConfigBuilder;
 use bevy::prelude::*;
@@ -12,10 +13,14 @@ use tme_sim::Side;
 pub fn plugin(app: &mut App) {
     app.insert_resource(ClearColor(LANTERN.haze))
         .add_systems(Startup, setup)
-        .add_systems(Update, follow_side);
+        .add_systems(Update, follow_side)
+        .add_systems(
+            PostUpdate,
+            fill.before(bevy::transform::TransformSystems::Propagate),
+        );
 }
 
-/// The sun, low in the south-west.
+/// The sun, low in the north-west.
 #[derive(Component)]
 struct Sun;
 
@@ -35,46 +40,72 @@ struct Lighting {
     glow_lumens: f32,
     haze: Color,
     saturation: f32,
-    temperature: f32,
     exposure: f32,
 }
 
 const LANTERN: Lighting = Lighting {
-    sun: Color::srgb(1.0, 0.82, 0.62),
-    sun_lux: 8_000.0,
+    sun: Color::srgb(1.0, 0.74, 0.46),
+    sun_lux: 4_600.0,
     under: Color::BLACK,
     under_lux: 0.0,
-    shade: Color::srgb(0.48, 0.55, 0.92),
-    shade_brightness: 900.0,
-    glow: Color::srgb(1.0, 0.62, 0.3),
-    glow_lumens: 90_000.0,
-    haze: Color::srgb(0.2, 0.15, 0.2),
-    saturation: 0.9,
-    temperature: 0.0,
-    exposure: -0.2,
+    shade: Color::srgb(0.46, 0.53, 0.95),
+    shade_brightness: 950.0,
+    glow: Color::srgb(1.0, 0.58, 0.21),
+    glow_lumens: 670_000.0,
+    haze: Color::srgb(0.34, 0.25, 0.37),
+    saturation: 1.06,
+    exposure: -0.28,
 };
 
 const LATELY: Lighting = Lighting {
-    sun: Color::srgb(0.55, 0.68, 0.75),
-    sun_lux: 1_800.0,
-    under: Color::srgb(0.25, 0.95, 0.85),
-    under_lux: 4_000.0,
-    shade: Color::srgb(0.35, 0.62, 0.66),
-    shade_brightness: 450.0,
-    glow: Color::srgb(0.5, 0.95, 0.92),
-    glow_lumens: 50_000.0,
-    haze: Color::srgb(0.07, 0.17, 0.19),
-    saturation: 0.6,
-    temperature: -0.12,
-    exposure: 0.0,
+    sun: Color::srgb(1.0, 0.61, 0.85),
+    sun_lux: 3_900.0,
+    under: Color::srgb(0.16, 1.0, 0.81),
+    under_lux: 4_600.0,
+    shade: Color::srgb(0.46, 0.36, 0.93),
+    shade_brightness: 960.0,
+    glow: Color::srgb(0.18, 1.0, 0.9),
+    glow_lumens: 340_000.0,
+    haze: Color::srgb(0.32, 0.19, 0.47),
+    saturation: 1.13,
+    exposure: -0.15,
 };
 
 /// Haze starts a little past the player and hides the far edge of the
 /// view, metres from the camera.
-const HAZE_FROM: f32 = 36.0;
-const HAZE_TO: f32 = 70.0;
+const HAZE_FROM: f32 = 33.0;
+const HAZE_TO: f32 = 57.0;
+
+/// A soft light just over the player's shoulder keeps the hood and
+/// hands legible in shade, even as the sun falls behind a roof.
+#[derive(Component)]
+struct Fill;
+
+fn fill(
+    me: Res<Me>,
+    seen: Res<Seen>,
+    light: Single<(&mut Transform, &mut PointLight), With<Fill>>,
+) {
+    let Some(you) = &seen.you else { return };
+    let (mut transform, mut light) = light.into_inner();
+    transform.translation = me.shown + Vec3::new(-0.75, 2.15, 0.6);
+    light.color = match you.body.side {
+        Side::Living => Color::srgb(1.0, 0.84, 0.57),
+        Side::Lately => LATELY.glow,
+    };
+}
 
 fn setup(mut commands: Commands) {
+    commands.spawn((
+        Fill,
+        PointLight {
+            intensity: 155_000.,
+            range: 3.8,
+            radius: 0.55,
+            shadow_maps_enabled: false,
+            ..default()
+        },
+    ));
     commands.spawn((
         Sun,
         DirectionalLight {
@@ -89,8 +120,8 @@ fn setup(mut commands: Commands) {
             ..default()
         }
         .build(),
-        // From the south-west, under thirty degrees up the sky.
-        Transform::from_xyz(-10.0, 6.0, 5.0).looking_at(Vec3::ZERO, Vec3::Y),
+        // From the north-west, under thirty degrees up the sky.
+        Transform::from_xyz(-9.0, 6.0, -6.0).looking_at(Vec3::ZERO, Vec3::Y),
     ));
     commands.spawn((
         Under,
@@ -104,7 +135,7 @@ fn setup(mut commands: Commands) {
 }
 
 /// Light the scene for the side the player is on, when that changes.
-#[allow(clippy::type_complexity)]
+#[allow(clippy::type_complexity, clippy::too_many_arguments)]
 fn follow_side(
     seen: Res<Seen>,
     mut lit: Local<Option<Side>>,
@@ -116,6 +147,8 @@ fn follow_side(
         Query<&mut PointLight, With<Glow>>,
     )>,
     added: Query<(), Added<Glow>>,
+    glass: Query<(&MeshMaterial3d<StandardMaterial>, Option<&Obscured>), With<Glow>>,
+    mut materials: ResMut<Assets<StandardMaterial>>,
 ) {
     let Some(you) = &seen.you else {
         return;
@@ -141,7 +174,6 @@ fn follow_side(
         },
     };
     grading.global.post_saturation = l.saturation;
-    grading.global.temperature = l.temperature;
     grading.global.exposure = l.exposure;
     ambient.color = l.shade;
     ambient.brightness = l.shade_brightness;
@@ -154,6 +186,14 @@ fn follow_side(
         let mut under = lights.p1();
         under.color = l.under;
         under.illuminance = l.under_lux;
+    }
+    for (current, obscured) in &glass {
+        // A window can be behind a cutaway when the player crosses sides.
+        for handle in std::iter::once(&current.0).chain(obscured.map(|o| &o.0)) {
+            if let Some(mut material) = materials.get_mut(handle) {
+                material.emissive = l.glow.to_linear() * 16.0;
+            }
+        }
     }
     for mut glow in &mut lights.p2() {
         glow.color = l.glow;

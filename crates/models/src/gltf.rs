@@ -34,6 +34,22 @@ impl Part {
         self.corners.extend([a, b, c]);
     }
 
+    /// A flat rectangle or diamond, facing up.
+    pub fn patch(&mut self, [x, y, z]: V, [w, h]: [f32; 2], diamond: bool) {
+        let [a, b, c, d] = if diamond {
+            [[x - w, y, z], [x, y, z + h], [x + w, y, z], [x, y, z - h]]
+        } else {
+            [
+                [x - w, y, z - h],
+                [x - w, y, z + h],
+                [x + w, y, z + h],
+                [x + w, y, z - h],
+            ]
+        };
+        self.triangle(a, b, c);
+        self.triangle(a, c, d);
+    }
+
     /// An ellipsoid around `centre` with these half-sizes, in `segments`
     /// around and `rings` from pole to pole.
     pub fn ellipsoid(&mut self, centre: V, half: V, segments: u32, rings: u32) {

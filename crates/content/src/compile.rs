@@ -31,7 +31,16 @@ pub struct Scenery {
     /// The ground's colour on each side, red, green and blue from 0 to 1.
     pub ground_living: [f32; 3],
     pub ground_lately: [f32; 3],
+    pub paths: Vec<Footpath>,
+    pub floors: Vec<[Vec2; 2]>,
     pub props: Vec<Prop>,
+}
+
+/// A strip of worn ground, with round ends. It has no effect on travel.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Footpath {
+    pub points: Vec<Vec2>,
+    pub width: Mm,
 }
 
 /// One model standing somewhere.
@@ -443,6 +452,25 @@ fn place(r: &mut Report, path: &Path, p: &files::Place) -> (Place, Scenery) {
     let scenery = Scenery {
         name: p.name.clone(),
         bounds,
+        floors: p.floors.iter().map(|corners| corners.map(point)).collect(),
+        paths: p
+            .paths
+            .iter()
+            .map(|trail| {
+                let width = mm(trail.width_m);
+                if width <= 0 || trail.points.is_empty() {
+                    r.add(
+                        path,
+                        None,
+                        "a path needs at least one point and a width_m of at least a millimetre",
+                    );
+                }
+                Footpath {
+                    points: trail.points.iter().copied().map(point).collect(),
+                    width,
+                }
+            })
+            .collect(),
         ground_living: colour(r, path, "living", &p.ground.living),
         ground_lately: colour(r, path, "lately", &p.ground.lately),
         props,

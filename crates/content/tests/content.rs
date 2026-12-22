@@ -166,3 +166,15 @@ fn a_place_too_large_to_find_a_way_across_is_refused() {
     );
     assert!(p.iter().any(|p| p.message.contains("larger than")), "{p:?}");
 }
+
+#[test]
+fn paths_need_a_centre_and_a_positive_width() {
+    for (name, spec) in [
+        ("empty", "points = []\nwidth_m = 2.0"),
+        ("thin", "points = [[1.0, 0.0]]\nwidth_m = 0.0001"),
+    ] {
+        let p = break_place(name, "# The hamlet.", &format!("[[path]]\n{spec}"));
+        assert_eq!(p.len(), 1, "{p:?}");
+        assert!(p[0].message.contains("path"), "{}", p[0]);
+    }
+}

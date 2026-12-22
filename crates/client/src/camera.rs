@@ -30,7 +30,7 @@ pub struct Band {
 /// How far the camera stands from what it looks at, in metres.
 const DISTANCE: f32 = 32.0;
 /// How steeply it looks down.
-const PITCH_DEGREES: f32 = 52.0;
+const PITCH_DEGREES: f32 = 51.0;
 /// Its field of view, top to bottom: narrow, as a long lens is.
 const FOV_DEGREES: f32 = 24.0;
 /// How high above the player's feet it aims.
@@ -38,7 +38,7 @@ const AIM_HEIGHT: f32 = 0.8;
 /// How wide a blur may get at the edges, in pixels.
 const MOST_BLUR: f32 = 12.0;
 /// How wide a blur counts as sharp, in pixels.
-const SHARP_BLUR: f32 = 1.5;
+const SHARP_BLUR: f32 = 2.1;
 
 /// Where the camera stands, from what it looks at.
 fn offset() -> Vec3 {
@@ -57,7 +57,16 @@ fn spawn(mut commands: Commands) {
             ..default()
         }),
         Tonemapping::TonyMcMapface,
-        Bloom::NATURAL,
+        Bloom {
+            intensity: 0.22,
+            ..Bloom::NATURAL
+        },
+        bevy::post_process::effect_stack::Vignette {
+            intensity: 0.42,
+            smoothness: 2.5,
+            color: Color::srgb(0.055, 0.035, 0.12),
+            ..default()
+        },
         ColorGrading::default(),
         DistanceFog::default(),
         AmbientLight::default(),

@@ -9,7 +9,7 @@
 mod compile;
 mod files;
 
-pub use compile::{Look, Prop, Scenery};
+pub use compile::{Footpath, Look, Prop, Scenery};
 pub use files::Sides;
 
 use std::collections::BTreeMap;
