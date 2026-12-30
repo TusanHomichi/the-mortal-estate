@@ -7,7 +7,7 @@
   },
   "pr": 157,
   "url": "https://github.com/tusanhomichi/the-mortal-estate/pull/157",
-  "summary": "Lock file maintenance (nix)",
+  "summary": "docs: align build guidance with the locked Cargo checks",
   "task": null,
   "author": {
     "kind": "bot",
@@ -22,7 +22,7 @@
       "kind": "status",
       "login": "fieldmouseworks-steward[bot]"
     },
-    "at": 1793345946034
+    "at": 1798669542000
   },
   "evidence": [
     {
