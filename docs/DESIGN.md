@@ -462,8 +462,9 @@ host's own tools, and the host decides.
   the look against reference frames.
 - A test world can start a character at any stage of a life or a lineage, so a
   playtest begins where the question is.
-- `nix flake check` is the gate, the same locally and in CI; plain `cargo` runs
-  the same checks.
+- Local builds and [CI](../.github/workflows/ci.yml) use the pinned Rust
+  toolchain. [The build guide](../AGENTS.md#build-and-test) lists the Cargo
+  formatting, lint and test commands and the offline link check.
 
 ## The first playable slice
 
