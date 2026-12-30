@@ -48,11 +48,11 @@ other, `server` hosts a world, `link` is a client's side of the
 connection, `bots` measures a hosted world under headless players, `client`
 is the game a player runs (Bevy, pinned to one release) and `models` writes
 the generated models into `assets/models/generated/` (a test fails when the
-committed ones are stale; `cargo run -p tme-models` writes them). The client
-links udev and Wayland: on a distro, their development packages and
-pkg-config. CI (`.github/workflows/ci.yml`) runs `cargo fmt --check`,
-`cargo clippy --workspace --all-targets -- -D warnings`, and
-`cargo test --workspace` on the toolchain `rust-toolchain.toml` pins, plus
+committed ones are stale; `cargo run -p tme-models` writes them). On Linux,
+install pkg-config and the udev and Wayland development packages.
+[CI](.github/workflows/ci.yml) runs `cargo fmt --all -- --check`,
+`cargo clippy --workspace --all-targets --locked -- -D warnings`, and
+`cargo test --workspace --locked` on the toolchain `rust-toolchain.toml` pins, plus
 `lychee --offline` over every Markdown file so every local link and `#fragment`
 must resolve.
 
